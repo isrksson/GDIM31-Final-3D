@@ -26,7 +26,7 @@ public class Katamari : MonoBehaviour
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
 
-        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
+        if(otherCollider.TryGetComponent<Collectable>(out Collectable collectable) && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.

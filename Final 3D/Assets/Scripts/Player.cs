@@ -21,31 +21,56 @@ public class Player : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         _cameraTrans = Camera.main.transform;
+
+        _rotationX = transform.localEulerAngles.y;
     }
 
     // ------------------------------------------------------------------------
     private void Update()
     {
-        // Rotates the player based on where the mouse is pointed.
-        // You don't need to change this code.
+        float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
+
+        float vertical = Input.GetAxis("Vertical");
+        float horizontal = Input.GetAxis("Horizontal");
+
+        HandleRotation(mouseX, mouseY);
+        HandlePlayerMovement(vertical, horizontal);
+        HandleBallRotation(mouseX, vertical, horizontal);
+    }
+
+    private void HandleRotation(float mouseX, float mouseY)
+    {
         _rotationY += mouseY * _mouseSensitivity;
         _rotationY = Mathf.Clamp(_rotationY, -60.0f, 60.0f);
 
-        float mouseX = Input.GetAxis("Mouse X");
         _rotationX += mouseX * _mouseSensitivity;
 
         _cameraTrans.localEulerAngles = new Vector3(-_rotationY, 0, 0);
         transform.localEulerAngles = new Vector3(0, _rotationX, 0);
 
-        // Code the player's left/right movement and jump using the veritcal
-        //      and horizontal input.
-        float vertical = Input.GetAxis("Vertical");
-        float horizontal = Input.GetAxis("Horizontal");
-        
+    }
+    private void HandlePlayerMovement(float vertical, float horizontal)
+    {
+        transform.Translate(horizontal * _moveSpeed * Time.deltaTime, 0, 0);
+        transform.Translate(0, 0, vertical * _jump * Time.deltaTime);
 
-        // This rotates the ball as you move.
-        // You don't need to change this code.
+        _animator.SetBool("walking", vertical != 0 || horizontal != 0);
+
+        if (_isGrounded && Input.GetAxis("Jump") != 0)
+        {
+            _animator.SetTrigger("jump");
+            _playerRigidbody.linearVelocity = new Vector3(_playerRigidbody.linearVelocity.x, 0f, _playerRigidbody.linearVelocity.z);
+            _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+
+            _ballRigidbody.linearVelocity = new Vector3(_ballRigidbody.linearVelocity.x, 0f, _ballRigidbody.linearVelocity.z);
+            _ballRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+            _isGrounded = false;
+        }
+    }
+
+    private void HandleBallRotation(float mouseX, float vertical, float horizontal)
+    {
         _ballRigidbody.AddTorque((
             ((horizontal + mouseX * _mouseSensitivity) * transform.forward) +
             (vertical * transform.right))
@@ -53,7 +78,11 @@ public class Player : MonoBehaviour
         );
     }
 
-    // ------------------------------------------------------------------------
-    // Utilize a COLLISION method to prevent the player from double jumping.
-    // The player should only be able to jump after making contact with the ground.
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Ground"))
+        {
+            _isGrounded = true;
+        }
+    }
 }

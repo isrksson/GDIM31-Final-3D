@@ -8,6 +8,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private float _maxTimeSeconds;
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
+    [SerializeField] private GameObject _timeRemainingUI;
 
     // Add member variables to store references to all of the UI text.
 
@@ -18,12 +19,16 @@ public class GameController : MonoBehaviour
     private float _timeRemaining;
     private bool _runGame;
 
+    private TextMeshProUGUI _timeTextUI;
+
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
     private void Start()
     {
         SetGameEnabled(false);
         UpdatePointsText();
+        _timeTextUI = _timeRemainingUI.GetComponent<TextMeshProUGUI>();
+        _timeTextUI.text = _maxTimeSeconds.ToString("F2");
     }
 
     // ------------------------------------------------------------------------
@@ -32,8 +37,8 @@ public class GameController : MonoBehaviour
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;
-            
-            // Update the game timer text.
+
+            _timeTextUI.text = _timeRemaining.ToString("F2");
 
             if (_timeRemaining <= 0)
             {
