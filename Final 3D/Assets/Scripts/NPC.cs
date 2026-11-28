@@ -9,6 +9,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] private AudioSource _explosionAudioSource;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
@@ -57,8 +58,17 @@ public class NPC : MonoBehaviour
 
     private void HandleExplosion()
     {
-        _explosionVFX.transform.SetParent(null);
+        Debug.Log("Explode");
+
         _explosionVFX.SetActive(true);
+        _explosionVFX.transform.SetParent(null);
+
+        _explosionAudioSource.enabled = true;
+        _explosionAudioSource.Play();
+
+        float cleanupDelay = _explosionAudioSource.clip.length;
+        Destroy(_explosionVFX, cleanupDelay);
+
         Destroy(gameObject);
     }
 }

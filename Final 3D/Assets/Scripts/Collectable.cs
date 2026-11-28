@@ -39,7 +39,7 @@ public class Collectable : MonoBehaviour
         ToggleColliders();
 
         transform.SetParent(katamari.transform);
-        transform.localPosition = Vector3.zero;
+        //transform.localPosition = centerPosition;
 
         _rigidbody.isKinematic = true;
 
@@ -55,7 +55,7 @@ public class Collectable : MonoBehaviour
 
         _rigidbody.isKinematic = false;
 
-        _rigidbody.AddForce(Vector3.up * 5, ForceMode.Impulse);
+        _rigidbody.AddForce(Vector3.up * 7, ForceMode.Impulse);
 
         _gameController.RemoveItem(rarity);
         

@@ -20,6 +20,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject _finalCommonScore;
     [SerializeField] private GameObject _finalScore;
 
+    [SerializeField] private AudioSource _backgroundMusic;
+
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -40,6 +42,8 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
+        _backgroundMusic.Play();
+
         SetGameEnabled(false);
 
         _rareTextUI = _rareUI.GetComponent<TextMeshProUGUI>();
@@ -96,9 +100,9 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
         _gameOverUI.SetActive(true);
 
-        _finalRareTextUI.text = _rarePoints.ToString() + " common";
+        _finalRareTextUI.text = _rarePoints.ToString() + " rare";
         _finalUncommonTextUI.text = _uncommonPoints.ToString() + " uncommon";
-        _finalCommonTextUI.text = _commonPoints.ToString() + " rare";
+        _finalCommonTextUI.text = _commonPoints.ToString() + " common";
 
         int total = (_rarePoints * 3) + (_uncommonPoints * 2) + (_commonPoints);
 
@@ -135,6 +139,9 @@ public class GameController : MonoBehaviour
 
     public void RemoveItem (Rarity rarity)
     {
+
+        Debug.Log("Removed " + rarity);
+
         switch (rarity)
         {
             case Rarity.Rare:

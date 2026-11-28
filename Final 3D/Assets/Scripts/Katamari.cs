@@ -7,7 +7,7 @@ public class Katamari : MonoBehaviour
     [SerializeField] private AudioSource _bonkAudioSource;
     [SerializeField] private AudioSource _unequipAudioSource;
     [SerializeField] private float _radiusGrowAmount = 1.0f;
-    [SerializeField] private Collider _katamariCollider;
+    [SerializeField] private SphereCollider _katamariCollider;
     [SerializeField] private Transform _sphereTransform;
 
     private List<Collectable> _katamariCollection;
@@ -21,10 +21,13 @@ public class Katamari : MonoBehaviour
     {
         if(otherCollider.TryGetComponent<Collectable>(out Collectable collectable) && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
 
-            gameObject.transform.localScale *= _radiusGrowAmount;
-            SetSpherePosition();
+            _sphereTransform.localScale += Vector3.one * _radiusGrowAmount;
+
+            Physics.SyncTransforms();
 
             _katamariCollection.Add(collectable);
+
+            SetSpherePosition();
 
             collectable.Collect(gameObject);
 
@@ -40,8 +43,10 @@ public class Katamari : MonoBehaviour
     {
         if(collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
         {
-            gameObject.transform.localScale /= _radiusGrowAmount;
+            _sphereTransform.localScale -= Vector3.one * _radiusGrowAmount;
             SetSpherePosition();
+
+            Physics.SyncTransforms();
 
             Collectable collectable = _katamariCollection[Random.Range(0, _katamariCollection.Count)];
             collectable.Drop(gameObject);

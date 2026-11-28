@@ -15,8 +15,6 @@ public class Player : MonoBehaviour
     private float _rotationY;
     private bool _isGrounded;
 
-    // ------------------------------------------------------------------------
-    // You don't need to code anything in this method :)
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -25,7 +23,6 @@ public class Player : MonoBehaviour
         _rotationX = transform.localEulerAngles.y;
     }
 
-    // ------------------------------------------------------------------------
     private void Update()
     {
         float mouseX = Input.GetAxis("Mouse X");
