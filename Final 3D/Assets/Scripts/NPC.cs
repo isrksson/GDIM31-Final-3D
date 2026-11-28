@@ -13,8 +13,6 @@ public class NPC : MonoBehaviour
     private Transform _playerTransform;
     private bool _wasCaptured;
 
-    // ------------------------------------------------------------------------
-    // You don't need to code anything in this method :)
     private void Start()
     {
         _playerTransform = GameObject.FindWithTag("Player").transform;
@@ -22,23 +20,16 @@ public class NPC : MonoBehaviour
         _explosionVFX.SetActive(false);
     }
 
-    // ------------------------------------------------------------------------
     private void Update()
     {
         if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
         {
-            // Use the GetPositionAwayFromPlayer() method to set this object's
-            //      NavMeshAgent destination.
-            // If used properly, this will make the NPC run away from the player.
-
             _navAgent.SetDestination(GetPositionAwayFromPlayer());
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
     }
 
-    // ------------------------------------------------------------------------
-    // You don't need to code anything in this method :)
     private Vector3 GetPositionAwayFromPlayer()
     {
         Vector3 awayFromPlayer = transform.position +
@@ -51,8 +42,6 @@ public class NPC : MonoBehaviour
         return transform.position;
     }
     
-    // ------------------------------------------------------------------------
-    // You don't need to code anything in this method :)
     public void PickUp ()
     {
         _wasCaptured = true;
@@ -60,12 +49,6 @@ public class NPC : MonoBehaviour
         enabled = false;
         _animator.SetBool("trapped", true);
     }
-
-    // ------------------------------------------------------------------------
-    // Add a built-in Unity method to detect COLLISIONS.
-    // IF this NPC was previously captured in the Katamari,
-    //      then when it collides with something,
-    //      it should explode.
 
     private void OnTriggerEnter(Collider other)
     {
