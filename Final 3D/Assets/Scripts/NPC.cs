@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,6 +18,8 @@ public class NPC : MonoBehaviour
     private void Start()
     {
         _playerTransform = GameObject.FindWithTag("Player").transform;
+        _wasCaptured = false;
+        _explosionVFX.SetActive(false);
     }
 
     // ------------------------------------------------------------------------
@@ -27,6 +30,8 @@ public class NPC : MonoBehaviour
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
+
+            _navAgent.SetDestination(GetPositionAwayFromPlayer());
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
@@ -61,4 +66,16 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (_wasCaptured && other.CompareTag("Ground")) HandleExplosion();
+    }
+
+    private void HandleExplosion()
+    {
+        _explosionVFX.transform.SetParent(null);
+        _explosionVFX.SetActive(true);
+        Destroy(gameObject);
+    }
 }
