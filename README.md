@@ -1,7 +1,11 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+Tell me about a technical problem you encountered while building your final and how you solved it. MAKE SURE you describe your SOLUTION, not just your problem, with technically accurate terms, and cite something specific in your code (like a specific class name or method name). Give details about your PERSONAL thought process and your steps for problem-solving. Be thorough; you will probably need to write 1-2 paragraphs.
+
+I had a technical issue where the newest object's local position in the sphere is a little off. To solve this issue, I watched in the inspector how each new item and older items' positions change. Releasing their positions are different, I went back into the code to read the `SetSpherePosition()` function in the katamari and saw how `_sphereTransform.position` was calculate and then applied to each item in the `_katamariCollection`. Using this information, I rearranged my script to add the collectable first and then called `SetSpherePosition()` so it can handle the positioning for me.
+
+I was very passionate about the lizard too. Love that thing.
 
 ### Milestone 2
 TODO.
