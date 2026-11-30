@@ -11,10 +11,12 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-Ui is very clear and sound effects work, but it does feel like there aren't a lot of collectables for this type of game
+Everything works.
+Theres a glitch where some object position in the katamari get messed up when first added to the katamari. Remember to fix the restart button ^^
 
 #### Report 2
-TODO.
+In the itch dashboard for this game you can change the dimensions of the game since some of the ui is getting chopped off due to the small screen size :3
+I think I put 900 x 640?
 
 ### Milestone 2
 #### Report 1
