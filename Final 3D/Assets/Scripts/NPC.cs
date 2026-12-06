@@ -13,22 +13,32 @@ public class NPC : MonoBehaviour
 
     private Transform _playerTransform;
     private bool _wasCaptured;
+    private bool _running;
 
     private void Start()
     {
+        _running = false;
         _playerTransform = GameObject.FindWithTag("Player").transform;
         _wasCaptured = false;
         _explosionVFX.SetActive(false);
+        _running = false;
     }
 
+    public void startRunning()
+    {
+        _running = true;
+    }
     private void Update()
     {
-        if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
+        if (_running)
         {
-            _navAgent.SetDestination(GetPositionAwayFromPlayer());
-        }
+            if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
+            {
+                _navAgent.SetDestination(GetPositionAwayFromPlayer());
+            }
 
-        _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
+            _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
+        }
     }
 
     private Vector3 GetPositionAwayFromPlayer()

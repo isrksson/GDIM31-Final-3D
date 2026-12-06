@@ -22,6 +22,8 @@ public class GameController : MonoBehaviour
 
     [SerializeField] private AudioSource _backgroundMusic;
 
+    [SerializeField] private NPC[] geckos;
+
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -88,6 +90,11 @@ public class GameController : MonoBehaviour
         _uncommonPoints = 0;
         _commonPoints = 0;
 
+        foreach (NPC g in geckos)
+        {
+            g.startRunning();
+        }
+
     }
 
     public void RestartGame()
@@ -114,6 +121,7 @@ public class GameController : MonoBehaviour
         Cursor.lockState = enabled ? CursorLockMode.Locked : CursorLockMode.None;
         _player.enabled = enabled;
         _runGame = enabled;
+
     }
 
     public void CollectItem (Rarity rarity)
