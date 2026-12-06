@@ -6,7 +6,7 @@ I had a technical issue where the newest object's local position in the sphere i
 I was very passionate about the lizard too. Love that thing.
 
 ### Milestone 2
-TODO.
+An issue I encounter was that the NPCs had issues with navigating around the houses. To fix this, I first check how the NavMesh was baking and noticed that the "cutouts" were mayhaps too precise, causing the NPCs to travel too close to the house which resulted in probable collision issues. To fix this, I first researched how to increase the cutouts and found out about the radius variable. Increasing said variable increase the cutout holes so it wasn't apart of the walkable area. I also increased the NPCs' angular speed to smooth out their movement. I also tried flattening the terrain to help with NavAgent navigate better. 
 
 ## Playtesting Reports
 ### Milestone 1
@@ -20,7 +20,7 @@ I think I put 900 x 640?
 
 ### Milestone 2
 #### Report 1
-TODO.
+Are you turning off the colliders of the items in the katamari? i somehow glitched under the floor when running into a building. Other than that the speed of the game feels really good 
 
 #### Report 2
 TODO.
