@@ -23,7 +23,7 @@ I think I put 900 x 640?
 Are you turning off the colliders of the items in the katamari? i somehow glitched under the floor when running into a building. Other than that the speed of the game feels really good 
 
 #### Report 2
-TODO.
+Hii major bug found LOL, if you run into this specific house the katamari gets stuck inside 😭. Also I can't exactly tell what happens to the gecko when I remove it from the katamari? I never hear the explosion sfx so either it got destroyed already or it's super far up and I'm waiting for it to fall down. Maybe also add in a few more NPCs!! Everything else seems to be working so good job!
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
